@@ -5,6 +5,8 @@ const cors = require("cors");
 const cookieParser = require("cookie-parser");
 const connectDB = require("./config/db");
 
+const authRoute = require("./routes/authRoutes");
+
 const app = express();
 
 // Middleware
@@ -18,7 +20,7 @@ app.use(
 );
 
 // Routes
-// app.use("/api/auth", require("./routes/authRoutes"));
+app.use("/api/auth", authRoute);
 // app.use("/api/feedback", require("./routes/feedbackRoutes"));
 
 app.get("/", (req, res) => {

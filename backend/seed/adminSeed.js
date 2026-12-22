@@ -1,6 +1,5 @@
 require("dotenv").config();
 const mongoose = require("mongoose");
-const bcrypt = require("bcrypt");
 const Admin = require("../model/admin");
   
 const createAdmin = async () => {
@@ -16,11 +15,10 @@ const createAdmin = async () => {
             process.exit(0);
         }
 
-        const hashPassword = await bcrypt.hash(process.env.ADMIN_PASSWORD, 10);
         await Admin.create({
             name: process.env.ADMIN_NAME,
             email: process.env.ADMIN_EMAIL,
-            password: hashPassword,
+            password: process.env.ADMIN_PASSWORD,
         });
 
         console.log("Admin Create Success!");
