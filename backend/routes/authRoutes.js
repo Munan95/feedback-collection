@@ -44,13 +44,30 @@ router.post("/login", async (req, res) => {
 });
 
 //Admin logout
-router.post("/logout",(req,res)=>{
+router.post("/logout",async (req,res)=>{
     try{
         res.clearCookie("token");
         res.json({
             message: "Logout Success!"
         })
     }catch(error){
+        console.log(error.message);
+    }
+});
+
+//Admin
+router.get("/me", authMiddleware, async (req, res) => {
+    try {
+        const admin = await Admin.findById(req.admin.id).select("-password");
+
+        if (!admin) {
+            return res.status.json({
+                message: "Admin not found!"
+            });
+        }
+
+        res.json(admin);
+    } catch (error) {
         console.log(error.message);
     }
 });
