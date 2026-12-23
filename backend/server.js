@@ -6,6 +6,7 @@ const cookieParser = require("cookie-parser");
 const connectDB = require("./config/db");
 
 const authRoute = require("./routes/authRoutes");
+const feedbackRoutes = require("./routes/feedbackRoutes");
 
 const app = express();
 
@@ -21,7 +22,7 @@ app.use(
 
 // Routes
 app.use("/api/auth", authRoute);
-// app.use("/api/feedback", require("./routes/feedbackRoutes"));
+app.use("/api/feedback", feedbackRoutes);
 
 app.get("/", (req, res) => {
     res.send("Database api running..");
