@@ -70,7 +70,7 @@ router.put("/admin/:id", authMiddleware, async (req, res) => {
         );
 
         if(!feedback){
-            return res.status(401).json({
+            return res.status(404).json({
                 message: "Feedback not found!"
             });
         }
@@ -78,6 +78,25 @@ router.put("/admin/:id", authMiddleware, async (req, res) => {
         res.status(201).json({
             message: "Feedback update success!",
             feedback
+        });
+    } catch (error) {
+        console.log(error.message);
+    }
+});
+
+//Admin-Delete Feedback
+router.delete("/admin/:id", authMiddleware, async (req, res) => {
+    try{
+        const feedback = await Feedback.findByIdAndDelete(req.params.id);
+
+        if(!feedback){
+            return res.status(404).json({
+                message: "Feedback not found!"
+            });
+        }
+
+        res.status(201).json({
+            message: "Feedback deleted success!"
         });
     } catch (error) {
         console.log(error.message);
