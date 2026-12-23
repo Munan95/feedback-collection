@@ -43,4 +43,16 @@ router.post("/login", async (req, res) => {
     }
 });
 
+//Admin logout
+router.post("/logout",(req,res)=>{
+    try{
+        res.clearCookie("token");
+        res.json({
+            message: "Logout Success!"
+        })
+    }catch(error){
+        console.log(error.message);
+    }
+});
+
 module.exports = router;
