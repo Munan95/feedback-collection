@@ -30,7 +30,7 @@ router.post("/create", async (req, res) => {
 router.get("/", async (req, res) => {
     try{
         const feedback = await Feedback.find()
-        .select("name message rating createdAt")
+        .select("name email message rating createdAt")
         .sort({createdAt:-1});
 
         res.status(201).json(feedback);
