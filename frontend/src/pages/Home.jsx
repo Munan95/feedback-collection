@@ -22,6 +22,14 @@ const Home = () => {
     e.preventDefault();
     try{
       await api.post("feedback/create", form);
+
+      setForm({
+        name: "",
+        email: "",
+        message: "",
+        rating: 5,
+      });
+
       toast.success('Feedback submit success!', {
         position: "top-right",
         autoClose: 5000,
@@ -45,6 +53,16 @@ const Home = () => {
         theme: "light",
         transition: Bounce,
       });
+    }
+  };
+
+  //Get Feedback
+  const getFeedback = async ()=> {
+    try{
+        const res = await api.get("/feedback");
+        setFeedback(res.data);
+    }catch(error){
+        console.log(error);
     }
   };
 
