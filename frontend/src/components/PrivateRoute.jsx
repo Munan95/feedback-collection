@@ -2,7 +2,7 @@ import { useEffect,useState } from "react";
 import { Navigate } from "react-router-dom";
 import api from "../api";
 
-const PrivateRoute = (children) => {
+const PrivateRoute = ({ children }) => {
 
   const [isLogin, setIsLogin] = useState(null);
 
